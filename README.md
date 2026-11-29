@@ -11,6 +11,9 @@
   </a>
   <img src="https://img.shields.io/badge/Pure_Frontend-Zero_Backend-10B981?style=for-the-badge&logo=html5&logoColor=white" alt="Pure Frontend / Zero Backend" />
   <img src="https://img.shields.io/badge/Bilingual-中文_%2F_EN-3B82F6?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Bilingual ZH & EN" />
+  <a href="https://github.com/wu-xing-ai/tools/issues/new" target="_blank">
+    <img src="https://img.shields.io/badge/Feature_Request-Open_Issue-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Request a Tool / Open Issue" />
+  </a>
   <a href="https://resume.wujiaxin.xyz/" target="_blank">
     <img src="https://img.shields.io/badge/Developer-wujiaxin-6366F1?style=for-the-badge&logo=aboutdotme&logoColor=white" alt="Developer Resume" />
   </a>
@@ -54,6 +57,10 @@
 - **🌍 无缝中英双语体验**：所有站点顶部内置 `中文 / EN` 切换开关，支持 `?lang=zh` / `?lang=en` 跨子域名透传与 `localStorage` 持久化，切换语言不丢失当前输入状态。
 - **📐 全端响应式设计**：统一现代视觉规范，在桌面宽屏与移动端小屏（如 390px）上均保持清晰排版与零横向溢出。
 
+### 💡 工具需求与反馈
+
+如果你需要其他纯前端实用小工具、有功能改进建议，或在使用过程中发现了任何 Bug，非常欢迎前往 [**GitHub Issues 提交反馈 / 需求**](https://github.com/wu-xing-ai/tools/issues/new) — 我会持续查看并补充新工具！
+
 ---
 
 ## 🌐 English
@@ -83,6 +90,10 @@
 - **⚡ Zero Build & Zero External CDN**: Pure static HTML / CSS / JS in every subfolder, ready for instant offline use or static hosting.
 - **🌍 Seamless Bilingual UX**: Built-in `中文 / EN` toggle in every header with `?lang=zh` / `?lang=en` cross-subdomain propagation, `localStorage` persistence, and state preservation on switch.
 - **📐 Responsive Desktop & Mobile**: Consistent modern UI tested across wide desktop viewports and 390px mobile screens with zero horizontal overflow.
+
+### 💡 Tool Requests & Feedback
+
+Need another browser-based utility, have a feature idea, or spotted a bug? Feel free to [**open a GitHub Issue**](https://github.com/wu-xing-ai/tools/issues/new) — suggestions and new tool requests are always welcome!
 
 ---
 
