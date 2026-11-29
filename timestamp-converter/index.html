@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的 Unix 时间戳与日期时间在线双向转换工具，支持实时时间戳、秒/毫秒自动识别、多时区切换、快捷预设与批量转换。" />
+  <title>时间戳转换 · Unix 时间戳在线工具</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">时间戳转换</h1>
+          <span class="brand-badge" data-i18n="brandBadge">本地实时计算</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="站点导航" data-i18n-aria-label="navAria">
+        <div class="lang-switch" role="group" aria-label="语言切换" data-i18n-aria-label="langAria">
+          <button type="button" class="lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a
+          class="dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="访问开发人员主页"
+          data-i18n-title="devTitle"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLink">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Live Current Timestamp Banner -->
+    <section class="card live-card" aria-label="当前实时 Unix 时间戳" data-i18n-aria-label="liveSectionAria">
+      <div class="card-header live-header">
+        <div class="live-title-wrap">
+          <h2 class="card-title" data-i18n="liveTitle">当前 Unix 时间戳</h2>
+          <span id="live-status" class="status-pill is-running">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="live-status-text">实时运行中</span>
+          </span>
+        </div>
+        <div class="live-actions">
+          <button type="button" id="btn-toggle-live" class="btn btn-secondary btn-sm">
+            <svg id="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <svg id="icon-play" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="btn-toggle-live-text">暂停</span>
+          </button>
+          <button type="button" id="btn-use-now" class="btn btn-ghost btn-sm" data-i18n="btnUseNow">填入下方转换</button>
+        </div>
+      </div>
+
+      <div class="live-grid">
+        <div class="live-metric">
+          <div class="metric-top">
+            <span class="metric-label" data-i18n="liveSecLabel">秒级时间戳 (Seconds · 10位)</span>
+            <button type="button" class="copy-chip" data-copy-target="live-sec" data-i18n="btnCopy">复制</button>
+          </div>
+          <div id="live-sec" class="metric-value mono">--</div>
+        </div>
+
+        <div class="live-metric">
+          <div class="metric-top">
+            <span class="metric-label" data-i18n="liveMsLabel">毫秒级时间戳 (Milliseconds · 13位)</span>
+            <button type="button" class="copy-chip" data-copy-target="live-ms" data-i18n="btnCopy">复制</button>
+          </div>
+          <div id="live-ms" class="metric-value mono">--</div>
+        </div>
+
+        <div class="live-metric live-metric-wide">
+          <div class="metric-top">
+            <span class="metric-label" data-i18n="liveLocalLabel">当前本地时间 / UTC</span>
+            <button type="button" class="copy-chip" data-copy-target="live-iso" data-i18n="btnCopyIso">复制 ISO</button>
+          </div>
+          <div id="live-local" class="metric-subvalue mono">--</div>
+          <div id="live-iso" class="metric-caption mono">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bidirectional Converters -->
+    <div class="converter-grid">
+      <!-- Left: Timestamp -> Date/Time -->
+      <section class="card" aria-label="时间戳转日期时间" data-i18n-aria-label="tsSectionAria">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="tsTitle">时间戳 → 日期时间</h2>
+          <span id="ts-detected-unit" class="unit-badge">自动识别</span>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="ts-input" class="field-label" data-i18n="tsInputLabel">Unix 时间戳</label>
+            <div class="inline-actions">
+              <button type="button" id="btn-ts-paste" class="btn-link" data-i18n="btnPaste">粘贴</button>
+              <button type="button" id="btn-ts-clear" class="btn-link" data-i18n="btnClear">清空</button>
+            </div>
+          </div>
+          <div class="input-row">
+            <input
+              type="text"
+              id="ts-input"
+              class="text-input mono"
+              inputmode="decimal"
+              placeholder="输入 10 位秒或 13 位毫秒时间戳，如 1700000000"
+              data-i18n-placeholder="tsInputPlaceholder"
+              spellcheck="false"
+            />
+            <select id="ts-unit" class="select-input select-compact" aria-label="时间戳单位" data-i18n-aria-label="tsUnitAria">
+              <option value="auto" selected data-i18n="unitAuto">自动识别</option>
+              <option value="s" data-i18n="unitSec">秒 (s)</option>
+              <option value="ms" data-i18n="unitMs">毫秒 (ms)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="ts-timezone" class="field-label" data-i18n="tsTzLabel">目标时区</label>
+          <select id="ts-timezone" class="select-input" aria-label="选择目标时区" data-i18n-aria-label="tsTzLabel"></select>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="快捷时间预设" data-i18n-aria-label="presetsAria">
+          <button type="button" class="pill-btn" data-ts-preset="now" data-i18n="presetNow">当前时间</button>
+          <button type="button" class="pill-btn" data-ts-preset="today" data-i18n="presetToday">今日 00:00</button>
+          <button type="button" class="pill-btn" data-ts-preset="+1h" data-i18n="preset1h">+1 小时</button>
+          <button type="button" class="pill-btn" data-ts-preset="+1d" data-i18n="preset1d">+1 天</button>
+          <button type="button" class="pill-btn" data-ts-preset="+7d" data-i18n="preset7d">+7 天</button>
+        </div>
+
+        <div id="ts-status" class="validation-hint hint-idle" role="status" aria-live="polite">
+          <span class="hint-dot" aria-hidden="true"></span>
+          <span id="ts-status-text">输入时间戳后将实时转换</span>
+        </div>
+
+        <div class="result-list" aria-label="时间戳转换结果" data-i18n-aria-label="tsResultAria">
+          <div class="result-row">
+            <span class="result-label" data-i18n="resFormatted">格式化时间</span>
+            <div class="result-val-wrap">
+              <code id="res-ts-formatted" class="result-val mono">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-ts-formatted" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label">ISO 8601</span>
+            <div class="result-val-wrap">
+              <code id="res-ts-iso" class="result-val mono">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-ts-iso" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="resUtc">UTC 时间</span>
+            <div class="result-val-wrap">
+              <code id="res-ts-utc" class="result-val mono">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-ts-utc" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="resRelative">相对时间</span>
+            <div class="result-val-wrap">
+              <code id="res-ts-relative" class="result-val">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-ts-relative" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="resMeta">日期详情</span>
+            <div class="result-val-wrap">
+              <span id="res-ts-meta" class="result-val result-meta">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Date/Time -> Timestamp -->
+      <section class="card" aria-label="日期时间转时间戳" data-i18n-aria-label="dtSectionAria">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="dtTitle">日期时间 → 时间戳</h2>
+          <span class="unit-badge" data-i18n="dtBadge">双向同步</span>
+        </div>
+
+        <div class="field-group">
+          <label for="dt-picker" class="field-label" data-i18n="dtPickerLabel">日期时间选择（精确到秒 + 毫秒）</label>
+          <div class="dt-picker-row">
+            <input type="datetime-local" id="dt-picker" class="text-input mono" step="1" />
+            <div class="ms-input-wrap" title="毫秒 (0-999)" data-i18n-title="msTitle">
+              <input type="number" id="dt-ms" class="text-input mono ms-input" min="0" max="999" value="0" aria-label="毫秒" data-i18n-aria-label="msAria" />
+              <span class="ms-suffix">ms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="dt-text" class="field-label" data-i18n="dtTextLabel">或直接输入日期字符串</label>
+            <button type="button" id="btn-dt-clear" class="btn-link" data-i18n="btnClear">清空</button>
+          </div>
+          <input
+            type="text"
+            id="dt-text"
+            class="text-input mono"
+            placeholder="例如 2026-05-01 08:30:00 或 2026-05-01T00:30:00Z"
+            data-i18n-placeholder="dtTextPlaceholder"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="dt-timezone" class="field-label" data-i18n="dtTzLabel">输入时间所属时区（字符串未含时区时生效）</label>
+          <select id="dt-timezone" class="select-input" aria-label="选择输入日期所属时区" data-i18n-aria-label="dtTzLabel"></select>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="日期快捷预设" data-i18n-aria-label="presetsAria">
+          <button type="button" class="pill-btn" data-dt-preset="now" data-i18n="presetNow">当前时间</button>
+          <button type="button" class="pill-btn" data-dt-preset="today" data-i18n="presetToday">今日 00:00</button>
+          <button type="button" class="pill-btn" data-dt-preset="+1h" data-i18n="preset1h">+1 小时</button>
+          <button type="button" class="pill-btn" data-dt-preset="+1d" data-i18n="preset1d">+1 天</button>
+          <button type="button" class="pill-btn" data-dt-preset="+7d" data-i18n="preset7d">+7 天</button>
+        </div>
+
+        <div id="dt-status" class="validation-hint hint-idle" role="status" aria-live="polite">
+          <span class="hint-dot" aria-hidden="true"></span>
+          <span id="dt-status-text">选择或输入日期时间即可实时换算</span>
+        </div>
+
+        <div class="result-list" aria-label="日期转换结果" data-i18n-aria-label="dtResultAria">
+          <div class="result-row">
+            <span class="result-label" data-i18n="resSec">秒级时间戳 (s)</span>
+            <div class="result-val-wrap">
+              <code id="res-dt-sec" class="result-val mono highlight">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-dt-sec" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="resMs">毫秒级时间戳 (ms)</span>
+            <div class="result-val-wrap">
+              <code id="res-dt-ms" class="result-val mono highlight">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-dt-ms" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label">ISO 8601 (UTC)</span>
+            <div class="result-val-wrap">
+              <code id="res-dt-iso" class="result-val mono">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-dt-iso" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="resRelative">相对时间</span>
+            <div class="result-val-wrap">
+              <code id="res-dt-relative" class="result-val">--</code>
+              <button type="button" class="copy-chip" data-copy-target="res-dt-relative" data-i18n="btnCopy">复制</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Batch Converter -->
+    <section class="card" aria-label="批量时间戳转换" data-i18n-aria-label="batchSectionAria">
+      <div class="card-header batch-header">
+        <div>
+          <h2 class="card-title" data-i18n="batchTitle">批量转换（时间戳 / 日期混合识别）</h2>
+          <p class="card-subtitle" data-i18n="batchSubtitle">每行一条，自动识别秒/毫秒时间戳或日期字符串，同步按所选时区转换。</p>
+        </div>
+        <div class="batch-controls">
+          <select id="batch-timezone" class="select-input select-sm" aria-label="批量转换时区" data-i18n-aria-label="batchTzAria"></select>
+          <button type="button" id="btn-batch-sample" class="btn btn-ghost btn-sm" data-i18n="btnSample">填入示例</button>
+          <button type="button" id="btn-batch-clear" class="btn btn-ghost btn-sm" data-i18n="btnClear">清空</button>
+          <button type="button" id="btn-batch-copy" class="btn btn-primary btn-sm" disabled data-i18n="btnBatchCopy">复制全部结果</button>
+        </div>
+      </div>
+
+      <div class="batch-grid">
+        <div class="batch-pane">
+          <label for="batch-input" class="sub-label" data-i18n="batchInputLabel">批量输入（每行一个值）</label>
+          <textarea
+            id="batch-input"
+            class="batch-textarea mono"
+            rows="6"
+            placeholder="1700000000&#10;1735689600000&#10;2026-01-01 00:00:00"
+            spellcheck="false"
+          ></textarea>
+        </div>
+        <div class="batch-pane">
+          <div class="label-row">
+            <span class="sub-label" data-i18n="batchOutputLabel">转换结果</span>
+            <span id="batch-count" class="char-count">0 条</span>
+          </div>
+          <div id="batch-output" class="batch-output mono" aria-live="polite">
+            <span class="batch-placeholder" data-i18n="batchPlaceholder">在左侧输入时间戳或日期后，此处将实时显示转换结果...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有时间戳与时区换算均在浏览器本地实时计算，不上传任何数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLink"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

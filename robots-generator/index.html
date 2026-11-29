@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的 Robots.txt 在线可视化生成工具，支持常用 SEO 与 AI 爬虫屏蔽预设、多 User-agent 规则组管理、语法高亮预览、规则校验及一键导出。" />
+  <title>Robots.txt 生成 · 在线 SEO 爬虫规则工具</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="12" rx="3"></rect>
+            <path d="M12 2v6"></path>
+            <circle cx="12" cy="2" r="1"></circle>
+            <circle cx="9" cy="14" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="14" r="1.2" fill="currentColor"></circle>
+            <path d="M9 17.5h6"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">Robots.txt 生成</h1>
+          <span class="brand-badge" data-i18n="brandBadge">SEO 爬虫规则</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" id="site-nav" aria-label="站点导航">
+        <div class="lang-toggle" role="group" aria-label="语言切换">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a
+          class="dev-link"
+          id="header-dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="访问开发人员主页"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLink">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Left Column: Visual Builder -->
+    <section class="controls-column" aria-label="规则可视化配置">
+      <!-- Presets Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="presetsTitle">快捷场景预设</h2>
+          <button type="button" id="btn-reset" class="btn-link" data-i18n="resetDefault">重置默认</button>
+        </div>
+
+        <div class="preset-grid" role="group" aria-label="预设模板">
+          <button type="button" class="preset-btn" data-preset="allow-all">
+            <span class="preset-name" data-i18n="presetAllowAllName">允许全部抓取</span>
+            <span class="preset-desc" data-i18n="presetAllowAllDesc">开放所有搜索引擎索引全站</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="disallow-all">
+            <span class="preset-name" data-i18n="presetDisallowAllName">禁止全部抓取</span>
+            <span class="preset-desc" data-i18n="presetDisallowAllDesc">适用于测试站或私有站点</span>
+          </button>
+          <button type="button" class="preset-btn active" data-preset="blog-admin">
+            <span class="preset-name" data-i18n="presetBlogAdminName">常见博客与后台屏蔽</span>
+            <span class="preset-desc" data-i18n="presetBlogAdminDesc">屏蔽后台、接口与私密路径</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="block-ai">
+            <span class="preset-name" data-i18n="presetBlockAiName">AI 爬虫屏蔽</span>
+            <span class="preset-desc" data-i18n="presetBlockAiDesc">允许搜索引擎，屏蔽常见 AI 爬虫</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- User-agent Rule Groups Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="title-with-count">
+            <h2 class="card-title" data-i18n="groupsTitle">User-agent 规则组</h2>
+            <span id="group-count-badge" class="count-badge">1 组</span>
+          </div>
+          <button type="button" id="btn-add-group" class="btn btn-soft btn-sm">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span data-i18n="addGroup">添加规则组</span>
+          </button>
+        </div>
+
+        <div id="groups-container" class="groups-list" aria-live="polite"></div>
+      </div>
+
+      <!-- Sitemap URLs Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="title-with-count">
+            <h2 class="card-title" data-i18n="sitemapsTitle">Sitemap 站点地图</h2>
+            <span id="sitemap-count-badge" class="count-badge">1 条</span>
+          </div>
+          <button type="button" id="btn-add-sitemap" class="btn btn-soft btn-sm">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span data-i18n="addSitemap">添加 Sitemap</span>
+          </button>
+        </div>
+
+        <div id="sitemaps-container" class="sitemaps-list"></div>
+
+        <div class="option-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-include-comment" checked />
+            <span data-i18n="includeComment">在文件顶部附加说明注释</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Preview & Export -->
+    <aside class="preview-column" aria-label="实时预览与导出">
+      <div class="card preview-card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="previewTitle">robots.txt 实时预览</h2>
+          <span id="preview-meta" class="preview-meta">0 行 · 0 B</span>
+        </div>
+
+        <div class="code-stage" aria-label="生成的 robots.txt 代码预览">
+          <div id="code-preview" class="code-preview"></div>
+        </div>
+
+        <!-- Validation Warnings -->
+        <div id="validation-panel" class="validation-panel" role="status" aria-live="polite"></div>
+
+        <!-- Export Actions -->
+        <div class="export-actions">
+          <button type="button" id="btn-download" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="downloadBtn">下载 robots.txt</span>
+          </button>
+
+          <div class="export-secondary-row">
+            <button type="button" id="btn-copy" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="copyBtn">一键复制</span>
+            </button>
+            <button type="button" id="btn-clear-all" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6M14 11v6"></path>
+              </svg>
+              <span data-i18n="clearAllBtn">清空规则</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有规则均在浏览器本地实时生成与校验，不上传任何网站配置数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLink"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="纯前端图片压缩工具，基于 HTML5 Canvas 在本地浏览器处理，不上传服务器。支持批量拖拽上传、JPG/PNG/WebP 格式转换、质量调节、等比缩放与一键下载。" />
+  <title>图片压缩 · 本地隐私批量压缩工具</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">图片压缩</h1>
+          <span class="brand-badge" data-i18n="brandBadge">本地 Canvas 处理</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="站点导航">
+        <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a
+          class="dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n-title="devTitle"
+          title="访问开发人员主页"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLink">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Privacy Banner -->
+    <div class="privacy-banner" role="note">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <polyline points="9 12 11 14 15 10"></polyline>
+      </svg>
+      <span><strong data-i18n="privacyPrefix">隐私保护：</strong><span data-i18n="privacyBody">图片完全在本地浏览器处理，不上传服务器，断网离线亦可正常使用。</span></span>
+    </div>
+
+    <!-- Top Workspace: Upload + Settings -->
+    <section class="top-grid" aria-label="上传与压缩设置">
+      <!-- Upload Card -->
+      <div class="card upload-card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="uploadCardTitle">选择或拖入图片</h2>
+          <span class="card-sub" data-i18n="uploadCardSub">支持 JPG / PNG / WebP，可批量上传</span>
+        </div>
+
+        <div
+          id="dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="点击或拖拽图片到此区域进行压缩"
+        >
+          <input
+            type="file"
+            id="file-input"
+            class="file-input"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+          />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <p class="dropzone-title"><span class="dropzone-lead" data-i18n="dropzoneLead">拖拽图片到此处，或 </span><span class="dropzone-cta" data-i18n="dropzoneCta">点击选择文件</span></p>
+          <p class="dropzone-desc" data-i18n="dropzoneDesc">支持一次选择多张图片，也支持直接 Ctrl+V 粘贴剪贴板图片</p>
+        </div>
+      </div>
+
+      <!-- Settings Card -->
+      <div class="card settings-card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="settingsTitle">压缩参数</h2>
+          <button type="button" id="btn-reset-settings" class="btn-link" data-i18n="btnReset">重置默认</button>
+        </div>
+
+        <div class="options-grid">
+          <!-- Output Format -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" data-i18n="labelFormat">输出格式</span>
+              <span id="val-format" class="control-value">保持原格式</span>
+            </div>
+            <div class="segmented-control" role="radiogroup" aria-label="输出格式">
+              <button type="button" class="seg-btn active" data-format="original" data-i18n="fmtOriginal" role="radio" aria-checked="true">保持原格式</button>
+              <button type="button" class="seg-btn" data-format="image/jpeg" role="radio" aria-checked="false">JPEG</button>
+              <button type="button" class="seg-btn" data-format="image/webp" role="radio" aria-checked="false">WebP</button>
+              <button type="button" class="seg-btn" data-format="image/png" role="radio" aria-checked="false">PNG</button>
+            </div>
+          </div>
+
+          <!-- Quality -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="opt-quality" class="control-label" data-i18n="labelQuality">压缩质量</label>
+              <span id="val-quality" class="control-value">80%</span>
+            </div>
+            <input
+              type="range"
+              id="opt-quality"
+              class="range-input"
+              min="10"
+              max="100"
+              step="1"
+              value="80"
+            />
+            <div class="preset-pills" role="group" aria-label="快捷质量预设">
+              <button type="button" class="pill-btn" data-quality="60">60%</button>
+              <button type="button" class="pill-btn" data-quality="75">75%</button>
+              <button type="button" class="pill-btn active" data-quality="80">80%</button>
+              <button type="button" class="pill-btn" data-quality="92">92%</button>
+            </div>
+            <p id="png-tip" class="field-desc hidden" data-i18n="pngTip">提示：PNG 为无损格式，调节质量参数对体积影响有限，建议切换为 WebP / JPEG 或限制尺寸。</p>
+          </div>
+
+          <!-- Resize -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" data-i18n="labelResize">最大尺寸限制（可选，等比缩放）</span>
+              <span class="control-hint" data-i18n="resizeHint">留空则保持原分辨率</span>
+            </div>
+            <div class="size-inputs-row">
+              <div class="input-field">
+                <label for="opt-max-width" class="sub-label" data-i18n="labelMaxWidth">最大宽度 (px)</label>
+                <input
+                  type="number"
+                  id="opt-max-width"
+                  class="num-input"
+                  min="16"
+                  max="16000"
+                  data-i18n-placeholder="noLimitPlaceholder"
+                  placeholder="不限制"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="input-field">
+                <label for="opt-max-height" class="sub-label" data-i18n="labelMaxHeight">最大高度 (px)</label>
+                <input
+                  type="number"
+                  id="opt-max-height"
+                  class="num-input"
+                  min="16"
+                  max="16000"
+                  data-i18n-placeholder="noLimitPlaceholder"
+                  placeholder="不限制"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary & Batch Actions -->
+    <section id="summary-bar" class="card summary-bar hidden" aria-label="批量压缩汇总">
+      <div class="summary-stats">
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="sumCountLabel">图片数量</span>
+          <strong id="sum-count">0 张</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="sumOrigLabel">原始总大小</span>
+          <strong id="sum-original">0 KB</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="sumCompLabel">压缩后总大小</span>
+          <strong id="sum-compressed">0 KB</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label" data-i18n="sumSavedLabel">总节省空间</span>
+          <strong id="sum-ratio" class="ratio-good">0%</strong>
+        </div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" id="btn-download-all" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-i18n="btnDownloadAll">全部下载</span>
+        </button>
+        <button type="button" id="btn-clear-all" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+          </svg>
+          <span data-i18n="btnClearAll">清空全部</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results List -->
+    <section aria-label="压缩结果列表">
+      <div id="empty-list" class="card empty-list">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <p class="empty-title" data-i18n="emptyTitle">暂未添加图片</p>
+        <p class="empty-desc" data-i18n="emptyDesc">在上方拖入或选择 JPG / PNG / WebP 图片，压缩结果将实时显示在这里。</p>
+      </div>
+
+      <div id="image-grid" class="image-grid hidden"></div>
+    </section>
+  </main>
+
+  <!-- Comparison Modal -->
+  <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title" data-i18n="modalTitle">画质对比预览</h3>
+        <button type="button" id="btn-close-modal" class="modal-close" aria-label="关闭预览">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-pane">
+          <div class="compare-label">
+            <span data-i18n="cmpOriginal">原图</span>
+            <strong id="cmp-orig-meta"></strong>
+          </div>
+          <div class="compare-img-wrap">
+            <img id="cmp-orig-img" alt="原始图片预览" />
+          </div>
+        </div>
+        <div class="compare-pane">
+          <div class="compare-label">
+            <span data-i18n="cmpCompressed">压缩后</span>
+            <strong id="cmp-comp-meta"></strong>
+          </div>
+          <div class="compare-img-wrap">
+            <img id="cmp-comp-img" alt="压缩后图片预览" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">图片完全在本地浏览器处理，不上传服务器，保障您的数据隐私安全。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLink"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的 Sitemap.xml 在线可视化生成工具，支持单条添加与批量导入去重、自定义 lastmod/changefreq/priority、标准 XML 实时转义预览及一键导出。" />
+  <title>Sitemap 生成 · 在线 XML 站点地图工具</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <rect x="3" y="17" width="5" height="4" rx="1"></rect>
+            <rect x="9.5" y="17" width="5" height="4" rx="1"></rect>
+            <rect x="16" y="17" width="5" height="4" rx="1"></rect>
+            <path d="M12 7v5M5.5 17v-3a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3M12 12v5"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">Sitemap 生成</h1>
+          <span class="brand-badge" data-i18n="brandBadge">XML 站点地图</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" id="site-nav" aria-label="站点导航">
+        <div class="lang-toggle" role="group" aria-label="语言切换">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a
+          class="dev-link"
+          id="header-dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="访问开发人员主页"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLink">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Left Column: URL Input & Management -->
+    <section class="controls-column" aria-label="网址录入与参数配置">
+      <!-- Global Defaults Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="defaultsTitle">全局默认参数</h2>
+          <div class="header-inline-actions">
+            <button type="button" id="btn-sample" class="btn btn-ghost btn-sm" data-i18n="loadSample">填入示例</button>
+            <button type="button" id="btn-apply-defaults" class="btn btn-soft btn-sm" data-i18n="applyDefaults">应用到全部 URL</button>
+          </div>
+        </div>
+
+        <div class="defaults-grid">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="def-lastmod" class="field-label" data-i18n="lastmodLabel">最后修改日期 (lastmod)</label>
+              <button type="button" id="btn-today" class="btn-link" data-i18n="todayBtn">今天</button>
+            </div>
+            <input type="date" id="def-lastmod" class="text-input" />
+          </div>
+
+          <div class="field-group">
+            <label for="def-changefreq" class="field-label" data-i18n="changefreqLabel">更新频率 (changefreq)</label>
+            <select id="def-changefreq" class="select-input">
+              <option value="" data-i18n="optOmit">不输出</option>
+              <option value="always" data-i18n="freqAlways">always（持续）</option>
+              <option value="hourly" data-i18n="freqHourly">hourly（每小时）</option>
+              <option value="daily" data-i18n="freqDaily">daily（每天）</option>
+              <option value="weekly" selected data-i18n="freqWeekly">weekly（每周）</option>
+              <option value="monthly" data-i18n="freqMonthly">monthly（每月）</option>
+              <option value="yearly" data-i18n="freqYearly">yearly（每年）</option>
+              <option value="never" data-i18n="freqNever">never（从不）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="def-priority" class="field-label" data-i18n="priorityLabel">优先级 (priority)</label>
+            <select id="def-priority" class="select-input">
+              <option value="" data-i18n="optOmit">不输出</option>
+              <option value="1.0" data-i18n="prioHighest">1.0（最高）</option>
+              <option value="0.9">0.9</option>
+              <option value="0.8" selected data-i18n="prioRecommended">0.8（推荐）</option>
+              <option value="0.7">0.7</option>
+              <option value="0.6">0.6</option>
+              <option value="0.5" data-i18n="prioDefault">0.5（默认）</option>
+              <option value="0.4">0.4</option>
+              <option value="0.3">0.3</option>
+              <option value="0.2">0.2</option>
+              <option value="0.1">0.1</option>
+              <option value="0.0" data-i18n="prioLowest">0.0（最低）</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add / Batch Import Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="addUrlsTitle">添加网址</h2>
+          <div class="tab-switch" role="tablist" aria-label="添加方式">
+            <button type="button" class="tab-btn active" data-tab="single" role="tab" aria-selected="true" data-i18n="tabSingle">单个添加</button>
+            <button type="button" class="tab-btn" data-tab="batch" role="tab" aria-selected="false" data-i18n="tabBatch">批量导入</button>
+          </div>
+        </div>
+
+        <!-- Single URL Tab -->
+        <div id="tab-single" class="tab-panel">
+          <div class="single-add-row">
+            <input
+              type="url"
+              id="single-url-input"
+              class="text-input"
+              placeholder="请输入网址，例如 https://example.com/blog/post-1"
+              spellcheck="false"
+            />
+            <button type="button" id="btn-add-single" class="btn btn-primary btn-inline">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span data-i18n="addBtn">添加</span>
+            </button>
+          </div>
+          <p class="field-desc" id="single-add-desc">新添加的网址将自动继承上方的全局默认参数，随后可在下方列表中单独调整。支持省略协议头（自动补全 <code>https://</code>）。</p>
+        </div>
+
+        <!-- Batch Import Tab -->
+        <div id="tab-batch" class="tab-panel hidden">
+          <textarea
+            id="batch-url-input"
+            class="batch-textarea"
+            rows="5"
+            placeholder="每行输入一个网址，例如：&#10;https://example.com/&#10;https://example.com/about&#10;example.com/docs?lang=zh&amp;page=1"
+            spellcheck="false"
+          ></textarea>
+
+          <div class="batch-toolbar">
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-auto-https" checked />
+              <span data-i18n="autoHttps">自动补全 https://</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-dedupe" checked />
+              <span data-i18n="autoDedupe">自动去重</span>
+            </label>
+            <div class="batch-actions">
+              <button type="button" id="btn-batch-clear" class="btn btn-ghost btn-sm" data-i18n="clearBox">清空文本框</button>
+              <button type="button" id="btn-batch-import" class="btn btn-primary btn-sm" data-i18n="importBtn">导入列表</button>
+            </div>
+          </div>
+
+          <div id="batch-feedback" class="batch-feedback hidden" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- URL List Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="title-with-count">
+            <h2 class="card-title" data-i18n="urlListTitle">已收录 URL 列表</h2>
+            <span id="url-count-badge" class="count-badge">0 条</span>
+          </div>
+          <div class="header-inline-actions">
+            <button type="button" id="btn-dedupe-list" class="btn-link" data-i18n="dedupeList">一键去重</button>
+            <button type="button" id="btn-clear-urls" class="btn-link danger-link" data-i18n="clearList">清空列表</button>
+          </div>
+        </div>
+
+        <div id="url-list-container" class="url-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live XML Preview & Export -->
+    <aside class="preview-column" aria-label="Sitemap XML 实时预览与导出">
+      <div class="card preview-card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="previewTitle">sitemap.xml 实时预览</h2>
+          <div class="preview-header-right">
+            <span id="preview-meta" class="preview-meta">0 条 · 0 B</span>
+          </div>
+        </div>
+
+        <div class="code-stage" aria-label="生成的 sitemap.xml 代码预览">
+          <div id="code-preview" class="code-preview"></div>
+        </div>
+
+        <div id="validation-panel" class="validation-panel" role="status" aria-live="polite"></div>
+
+        <div class="export-actions">
+          <button type="button" id="btn-download" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="downloadBtn">下载 sitemap.xml</span>
+          </button>
+
+          <div class="export-secondary-row">
+            <button type="button" id="btn-copy" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="copyBtn">一键复制 XML</span>
+            </button>
+            <button type="button" id="btn-toggle-format" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span id="format-toggle-label">切换压缩格式</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有 Sitemap XML 均在浏览器本地实时生成与转义，符合 sitemaps.org 0.9 标准，不上传任何数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLink"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

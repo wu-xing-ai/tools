@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的在线 JSON 格式化工具，支持美化缩进、压缩、键名排序、转义与反转义、行号错误校验及可折叠树形视图。" />
+  <title>JSON 格式化 · 在线解析与校验工具</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+            <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">JSON 格式化</h1>
+          <span class="brand-badge" data-i18n="brandBadge">本地实时解析</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="站点导航" data-i18n-aria="navLabel">
+        <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+          <button type="button" class="lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a
+          class="dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="访问开发人员主页"
+          data-i18n-title="devTitle"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLabel">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Toolbar -->
+    <section class="card toolbar-card" aria-label="格式化操作栏">
+      <div class="toolbar-row">
+        <div class="toolbar-group" role="group" aria-label="转换模式">
+          <button type="button" id="btn-format" class="btn btn-primary btn-sm" data-i18n="btnFormat">格式化</button>
+          <button type="button" id="btn-minify" class="btn btn-secondary btn-sm" data-i18n="btnMinify">压缩</button>
+          <button type="button" id="btn-escape" class="btn btn-secondary btn-sm" data-i18n="btnEscape">转义</button>
+          <button type="button" id="btn-unescape" class="btn btn-secondary btn-sm" data-i18n="btnUnescape">反转义</button>
+        </div>
+
+        <div class="toolbar-divider" aria-hidden="true"></div>
+
+        <div class="toolbar-group">
+          <label for="opt-indent" class="toolbar-label" data-i18n="labelIndent">缩进</label>
+          <select id="opt-indent" class="select-input" aria-label="缩进方式">
+            <option value="2" selected data-i18n="indent2">2 空格</option>
+            <option value="4" data-i18n="indent4">4 空格</option>
+            <option value="tab" data-i18n="indentTab">Tab</option>
+          </select>
+
+          <label class="toggle-chip" for="opt-sort-keys">
+            <input type="checkbox" id="opt-sort-keys" />
+            <span data-i18n="labelSortKeys">键名排序</span>
+          </label>
+        </div>
+
+        <div class="toolbar-spacer"></div>
+
+        <div class="toolbar-group">
+          <button type="button" id="btn-paste" class="btn btn-ghost btn-sm" data-i18n="btnPaste">粘贴</button>
+          <button type="button" id="btn-sample" class="btn btn-ghost btn-sm" data-i18n="btnSample">填入示例</button>
+          <button type="button" id="btn-clear" class="btn btn-ghost btn-sm" data-i18n="btnClear">清空</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Split -->
+    <section class="workspace-grid" aria-label="JSON 编辑与结果预览">
+      <!-- Left: Input -->
+      <div class="card panel-card">
+        <div class="panel-header">
+          <label for="json-input" class="card-title" data-i18n="inputTitle">输入 JSON</label>
+          <span id="input-stats" class="meta-mono">0 字符 · 1 行</span>
+        </div>
+
+        <textarea
+          id="json-input"
+          class="code-textarea"
+          spellcheck="false"
+          placeholder='请输入或粘贴 JSON 内容，例如 {"name": "工具箱", "active": true}...'
+          data-i18n-placeholder="inputPlaceholder"
+        ></textarea>
+
+        <div id="validation-bar" class="status-bar status-idle" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="validation-msg">等待输入 JSON 内容</span>
+        </div>
+      </div>
+
+      <!-- Right: Output -->
+      <div class="card panel-card">
+        <div class="panel-header">
+          <div class="view-tabs" role="tablist" aria-label="输出视图切换">
+            <button type="button" id="tab-code" class="tab-btn active" role="tab" aria-selected="true" data-i18n="tabCode">代码视图</button>
+            <button type="button" id="tab-tree" class="tab-btn" role="tab" aria-selected="false" data-i18n="tabTree">树形视图</button>
+          </div>
+
+          <div class="panel-actions">
+            <div id="tree-controls" class="tree-controls hidden">
+              <button type="button" id="btn-expand-all" class="btn btn-ghost btn-xs" data-i18n="btnExpandAll">全部展开</button>
+              <button type="button" id="btn-collapse-all" class="btn btn-ghost btn-xs" data-i18n="btnCollapseAll">全部折叠</button>
+            </div>
+            <button type="button" id="btn-copy" class="btn btn-secondary btn-xs" disabled data-i18n="btnCopy">复制</button>
+            <button type="button" id="btn-download" class="btn btn-secondary btn-xs" disabled data-i18n="btnDownload">下载 .json</button>
+          </div>
+        </div>
+
+        <div class="output-stage">
+          <div id="output-empty" class="empty-state">
+            <p class="empty-title" data-i18n="emptyTitle">暂无输出结果</p>
+            <p class="empty-desc" data-i18n="emptyDesc">在左侧输入有效 JSON 后，将实时展示高亮代码或交互式树形结构。</p>
+          </div>
+
+          <pre id="code-output" class="code-output hidden" tabindex="0"></pre>
+          <div id="tree-output" class="tree-output hidden" aria-label="JSON 树形结构"></div>
+        </div>
+
+        <div class="status-bar status-neutral">
+          <span id="output-meta" class="meta-mono">模式：格式化（2 空格）</span>
+          <span id="output-size" class="meta-mono">0 B</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有 JSON 解析与转换均在浏览器本地完成，不上传任何数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLabel"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

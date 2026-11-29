@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的在线 Base64 编解码工具，支持完整 UTF-8 文本编解码、URL-Safe 模式、文件与图片转 Base64 Data URI 及图片还原预览下载。" />
+  <title>Base64 编解码 · 文本与图片在线转换</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">Base64 编解码</h1>
+          <span class="brand-badge" data-i18n="brandBadge">UTF-8 · 本地处理</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="站点导航" data-i18n-aria="navLabel">
+        <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+          <button type="button" class="lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a
+          class="dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="访问开发人员主页"
+          data-i18n-title="devTitle"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLabel">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Top Section Tabs -->
+    <div class="mode-tabs-wrap" role="tablist" aria-label="功能模块切换">
+      <button type="button" id="main-tab-text" class="main-tab active" role="tab" aria-selected="true" data-i18n="tabText">
+        文本编解码
+      </button>
+      <button type="button" id="main-tab-file" class="main-tab" role="tab" aria-selected="false" data-i18n="tabFile">
+        文件 / 图片与 Data URI
+      </button>
+    </div>
+
+    <!-- Panel 1: Text <-> Base64 -->
+    <section id="section-text" class="module-section" aria-label="文本与 Base64 编解码">
+      <div class="card toolbar-card">
+        <div class="toolbar-row">
+          <div class="segmented" role="radiogroup" aria-label="转换方向">
+            <button type="button" id="dir-encode" class="seg-btn active" role="radio" aria-checked="true" data-i18n="dirEncode">
+              编码（文本 → Base64）
+            </button>
+            <button type="button" id="dir-decode" class="seg-btn" role="radio" aria-checked="false" data-i18n="dirDecode">
+              解码（Base64 → 文本）
+            </button>
+          </div>
+
+          <label class="toggle-chip" for="opt-url-safe">
+            <input type="checkbox" id="opt-url-safe" />
+            <span>URL-Safe</span>
+          </label>
+
+          <label class="toggle-chip" for="opt-realtime">
+            <input type="checkbox" id="opt-realtime" checked />
+            <span data-i18n="labelRealtime">实时转换</span>
+          </label>
+
+          <div class="toolbar-spacer"></div>
+
+          <div class="toolbar-group">
+            <button type="button" id="btn-convert" class="btn btn-primary btn-sm hidden" data-i18n="btnConvert">立即转换</button>
+            <button type="button" id="btn-swap" class="btn btn-secondary btn-sm" data-i18n="btnSwap">互换输入输出</button>
+            <button type="button" id="btn-text-sample" class="btn btn-ghost btn-sm" data-i18n="btnSample">填入示例</button>
+            <button type="button" id="btn-text-clear" class="btn btn-ghost btn-sm" data-i18n="btnClear">清空</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- Input -->
+        <div class="card panel-card">
+          <div class="panel-header">
+            <label for="text-input" id="text-input-label" class="card-title">原始文本（UTF-8）</label>
+            <div class="panel-actions">
+              <span id="text-input-stats" class="meta-mono">0 字符 · 0 B</span>
+              <button type="button" id="btn-text-paste" class="btn btn-ghost btn-xs" data-i18n="btnPaste">粘贴</button>
+            </div>
+          </div>
+          <textarea
+            id="text-input"
+            class="code-textarea"
+            spellcheck="false"
+            placeholder="请输入需要编码的文本，支持中文与 Emoji..."
+          ></textarea>
+        </div>
+
+        <!-- Output -->
+        <div class="card panel-card">
+          <div class="panel-header">
+            <label for="text-output" id="text-output-label" class="card-title">Base64 结果</label>
+            <div class="panel-actions">
+              <span id="text-output-stats" class="meta-mono">0 字符 · 0 B</span>
+              <button type="button" id="btn-text-copy" class="btn btn-secondary btn-xs" disabled data-i18n="btnCopyResult">复制结果</button>
+            </div>
+          </div>
+          <textarea
+            id="text-output"
+            class="code-textarea output-readonly"
+            readonly
+            spellcheck="false"
+            placeholder="转换结果将实时显示在此处..."
+            data-i18n-placeholder="outputPlaceholder"
+          ></textarea>
+          <div id="text-status" class="status-bar status-idle" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="text-status-msg">等待输入内容</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: File / Image <-> Base64 Data URI -->
+    <section id="section-file" class="module-section hidden" aria-label="文件与图片 Base64 转换">
+      <div class="split-grid">
+        <!-- Left: File / Image -> Base64 -->
+        <div class="card panel-card">
+          <div class="panel-header">
+            <h2 class="card-title" data-i18n="fileEncodeTitle">文件 / 图片 → Base64</h2>
+            <button type="button" id="btn-file-clear" class="btn btn-ghost btn-xs" disabled data-i18n="btnClearFile">清空文件</button>
+          </div>
+
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="点击或拖拽文件到此处上传">
+            <input type="file" id="file-input" class="hidden" />
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <p class="drop-title" data-i18n="dropTitle">拖拽文件到此处，或点击选择文件</p>
+            <p class="drop-desc" data-i18n="dropDesc">支持图片及任意本地文件，完全在浏览器内读取编码</p>
+          </div>
+
+          <div id="file-info-box" class="file-info-box hidden">
+            <div id="file-img-preview-wrap" class="mini-preview hidden">
+              <img id="file-img-preview" alt="Uploaded image preview" />
+            </div>
+            <div class="file-meta">
+              <div id="file-name" class="file-name"></div>
+              <div id="file-details" class="meta-mono"></div>
+            </div>
+          </div>
+
+          <div class="sub-header">
+            <span class="sub-title" data-i18n="fileOutLabel">Base64 Data URI 输出</span>
+            <div class="panel-actions">
+              <button type="button" id="btn-copy-datauri" class="btn btn-primary btn-xs" disabled data-i18n="btnCopyDataUri">复制 Data URI</button>
+              <button type="button" id="btn-copy-rawb64" class="btn btn-secondary btn-xs" disabled data-i18n="btnCopyRawB64">复制纯 Base64</button>
+            </div>
+          </div>
+
+          <textarea
+            id="file-b64-output"
+            class="code-textarea compact-textarea output-readonly"
+            readonly
+            spellcheck="false"
+            placeholder="选择文件后，此处将生成完整的 Data URI..."
+            data-i18n-placeholder="fileOutPlaceholder"
+          ></textarea>
+        </div>
+
+        <!-- Right: Base64 Data URI -> Image Preview & Download -->
+        <div class="card panel-card">
+          <div class="panel-header">
+            <h2 class="card-title" data-i18n="imgDecodeTitle">Base64 Data URI → 图片预览</h2>
+            <div class="panel-actions">
+              <button type="button" id="btn-img-sample" class="btn btn-ghost btn-xs" data-i18n="btnImgSample">示例图片</button>
+              <button type="button" id="btn-img-clear" class="btn btn-ghost btn-xs" data-i18n="btnClear">清空</button>
+            </div>
+          </div>
+
+          <textarea
+            id="datauri-input"
+            class="code-textarea compact-textarea"
+            spellcheck="false"
+            placeholder="粘贴 data:image/png;base64,... 或纯图片 Base64 字符串以预览并下载..."
+            data-i18n-placeholder="dataUriPlaceholder"
+          ></textarea>
+
+          <div class="preview-stage">
+            <div id="img-empty-state" class="empty-state-compact">
+              <p class="empty-title" data-i18n="imgEmptyTitle">暂无图片预览</p>
+              <p class="empty-desc" data-i18n="imgEmptyDesc">支持 PNG、JPEG、GIF、WebP、SVG 等常见格式。</p>
+            </div>
+            <img id="decoded-img" class="decoded-img hidden" alt="Decoded image preview" />
+          </div>
+
+          <div class="preview-footer">
+            <span id="decoded-img-meta" class="meta-mono">等待输入图片 Base64</span>
+            <button type="button" id="btn-download-img" class="btn btn-primary btn-sm" disabled data-i18n="btnDownloadImg">下载图片</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有 Base64 编解码与文件读取均在浏览器本地完成，不上传任何数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLabel"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

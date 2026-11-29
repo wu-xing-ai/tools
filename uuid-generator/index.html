@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的 UUID 在线生成与校验解析工具，支持 UUID v4、时间有序 UUID v7、Nil UUID，支持批量生成、大小写与连字符切换、JSON 数组格式、一键复制与 .txt 下载。" />
+  <title>UUID 生成 · 在线生成与解析工具</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <path d="M7 10h4M13 10h4M7 14h6M16 14h1"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">UUID 生成</h1>
+          <span class="brand-badge" data-i18n="brandBadge">本地安全随机</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="站点导航" data-i18n-aria-label="navAria">
+        <div class="lang-switch" role="group" aria-label="语言切换" data-i18n-aria-label="langAria">
+          <button type="button" class="lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a
+          class="dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="访问开发人员主页"
+          data-i18n-title="devTitle"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLink">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Left Column: Generator Options & Validator -->
+    <section class="controls-column" aria-label="生成参数与校验解析" data-i18n-aria-label="controlsAria">
+      <!-- Generator Settings Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="configTitle">生成配置</h2>
+          <button type="button" id="btn-reset-options" class="btn-link" data-i18n="btnReset">重置默认</button>
+        </div>
+
+        <div class="options-grid">
+          <!-- Version -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" data-i18n="versionLabel">UUID 版本</span>
+              <span id="val-version" class="control-value">v4 · 随机</span>
+            </div>
+            <div class="segmented-control seg-3" role="radiogroup" aria-label="UUID 版本" data-i18n-aria-label="versionLabel">
+              <button type="button" class="seg-btn active" data-version="v4" role="radio" aria-checked="true">
+                <strong>UUID v4</strong>
+                <span data-i18n="verV4Sub">安全随机</span>
+              </button>
+              <button type="button" class="seg-btn" data-version="v7" role="radio" aria-checked="false">
+                <strong>UUID v7</strong>
+                <span data-i18n="verV7Sub">时间有序</span>
+              </button>
+              <button type="button" class="seg-btn" data-version="nil" role="radio" aria-checked="false">
+                <strong>Nil UUID</strong>
+                <span data-i18n="verNilSub">全零占位</span>
+              </button>
+            </div>
+            <p id="version-desc" class="field-desc">使用浏览器 Web Crypto API 生成 122 位密码学安全随机数，通用首选。</p>
+          </div>
+
+          <!-- Count -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="opt-count" class="control-label" data-i18n="countLabel">批量生成数量 (1–100)</label>
+              <div class="count-input-wrap">
+                <input type="number" id="opt-count-num" class="count-num mono" min="1" max="100" value="5" aria-label="生成数量" data-i18n-aria-label="countAria" />
+                <span class="count-unit" data-i18n="countUnit">条</span>
+              </div>
+            </div>
+            <input type="range" id="opt-count" class="range-input" min="1" max="100" step="1" value="5" />
+            <div class="preset-pills" role="group" aria-label="快捷数量" data-i18n-aria-label="countPresetsAria">
+              <button type="button" class="pill-btn" data-count="1">1</button>
+              <button type="button" class="pill-btn active" data-count="5">5</button>
+              <button type="button" class="pill-btn" data-count="10">10</button>
+              <button type="button" class="pill-btn" data-count="20">20</button>
+              <button type="button" class="pill-btn" data-count="50">50</button>
+              <button type="button" class="pill-btn" data-count="100">100</button>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="toggle-grid">
+            <label class="toggle-card" for="opt-uppercase">
+              <div class="toggle-info">
+                <span class="toggle-title" data-i18n="optUpperTitle">大写字母</span>
+                <span class="toggle-sub" data-i18n="optUpperSub">A-F 大写输出</span>
+              </div>
+              <input type="checkbox" id="opt-uppercase" class="switch-input" />
+            </label>
+
+            <label class="toggle-card" for="opt-hyphens">
+              <div class="toggle-info">
+                <span class="toggle-title" data-i18n="optHyphenTitle">保留连字符 (-)</span>
+                <span class="toggle-sub" data-i18n="optHyphenSub">8-4-4-4-12 格式</span>
+              </div>
+              <input type="checkbox" id="opt-hyphens" class="switch-input" checked />
+            </label>
+          </div>
+
+          <!-- Output Format -->
+          <div class="control-group">
+            <label for="opt-format" class="control-label" data-i18n="formatLabel">输出格式</label>
+            <select id="opt-format" class="select-input">
+              <option value="plain" selected data-i18n="fmtPlain">纯文本（每行一条）</option>
+              <option value="double-quote" data-i18n="fmtDouble">双引号包裹（"uuid"）</option>
+              <option value="single-quote" data-i18n="fmtSingle">单引号包裹（'uuid'）</option>
+              <option value="json" data-i18n="fmtJson">JSON 数组（["uuid", ...]）</option>
+            </select>
+          </div>
+
+          <!-- Generate Button -->
+          <button type="button" id="btn-generate" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span data-i18n="btnGenerate">重新生成 UUID</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Validator & Parser Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="parseTitle">UUID 校验与解析</h2>
+          <div class="inline-actions">
+            <button type="button" id="btn-parse-first" class="btn-link" data-i18n="btnParseFirst">填入当前首条</button>
+            <button type="button" id="btn-parse-paste" class="btn-link" data-i18n="btnPaste">粘贴</button>
+            <button type="button" id="btn-parse-clear" class="btn-link" data-i18n="btnClear">清空</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <input
+            type="text"
+            id="parse-input"
+            class="text-input mono"
+            placeholder="输入或粘贴 UUID（支持有无连字符、{...}、urn:uuid:...）"
+            data-i18n-placeholder="parsePlaceholder"
+            spellcheck="false"
+          />
+        </div>
+
+        <div id="parse-status" class="validation-hint hint-idle" role="status" aria-live="polite">
+          <span class="hint-dot" aria-hidden="true"></span>
+          <span id="parse-status-text">输入 UUID 后将自动校验格式、版本与内嵌时间戳</span>
+        </div>
+
+        <div class="result-list" aria-label="UUID 解析结果" data-i18n-aria-label="parseResultAria">
+          <div class="result-row">
+            <span class="result-label" data-i18n="parseCanonicalLabel">标准格式</span>
+            <code id="parse-canonical" class="result-val mono">--</code>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="parseVersionLabel">版本 (Version)</span>
+            <span id="parse-version" class="result-val">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="parseVariantLabel">变体 (Variant)</span>
+            <span id="parse-variant" class="result-val">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label" data-i18n="parseTimestampLabel">内嵌时间戳</span>
+            <code id="parse-timestamp" class="result-val mono">--</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Generated Output -->
+    <aside class="output-column" aria-label="生成结果与导出" data-i18n-aria-label="outputAria">
+      <div class="card output-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="outputTitle">生成结果</h2>
+            <span id="output-meta" class="output-meta">共 5 条 · UUID v4</span>
+          </div>
+          <div class="output-toolbar">
+            <button type="button" id="btn-copy-all" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="btnCopyAll">复制全部</span>
+            </button>
+            <button type="button" id="btn-download-txt" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="btnDownload">下载 .txt</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Plain list view with single-item copy -->
+        <div id="uuid-list-view" class="uuid-list" role="list" aria-label="生成的 UUID 列表" data-i18n-aria-label="uuidListAria"></div>
+
+        <!-- Formatted text view (quotes / JSON array) -->
+        <pre id="uuid-code-view" class="uuid-code-view mono hidden" aria-label="格式化输出预览" data-i18n-aria-label="uuidCodeAria"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有 UUID 均通过浏览器本地 Web Crypto API 生成，不上传任何数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLink"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

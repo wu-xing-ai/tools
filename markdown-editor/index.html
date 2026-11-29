@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简洁现代的在线 Markdown 实时编辑器，支持分屏预览、快捷格式工具栏、GFM 表格与任务列表、本地自动保存，以及一键复制或导出 .md 与 .html。" />
+  <title>Markdown 编辑器 · 实时分屏预览</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+            <path d="M6 15V9l3 3.5L12 9v6"></path>
+            <path d="M16 9v6m0 0l-2-2m2 2l2-2"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">Markdown 编辑器</h1>
+          <span class="brand-badge" data-i18n="brandBadge">本地实时渲染</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="站点导航">
+        <div class="view-switcher" role="tablist" aria-label="视图模式">
+          <button type="button" class="view-tab" data-view="edit" data-i18n="viewEdit" role="tab" aria-selected="false">编辑</button>
+          <button type="button" class="view-tab active" data-view="split" data-i18n="viewSplit" role="tab" aria-selected="true">分屏</button>
+          <button type="button" class="view-tab" data-view="preview" data-i18n="viewPreview" role="tab" aria-selected="false">预览</button>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a
+          class="dev-link"
+          href="https://resume.wujiaxin.xyz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n-title="devTitle"
+          title="访问开发人员主页"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span data-i18n="devLink">开发人员</span>
+          <svg class="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Toolbar Card -->
+    <section class="toolbar-card" aria-label="格式与文档操作工具栏">
+      <div class="toolbar-row">
+        <div class="format-group" role="toolbar" aria-label="Markdown 格式">
+          <button type="button" class="tool-btn" data-action="h1" data-i18n-title="toolH1" title="一级标题 (H1)">H1</button>
+          <button type="button" class="tool-btn" data-action="h2" data-i18n-title="toolH2" title="二级标题 (H2)">H2</button>
+          <button type="button" class="tool-btn" data-action="h3" data-i18n-title="toolH3" title="三级标题 (H3)">H3</button>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button type="button" class="tool-btn" data-action="bold" data-i18n-title="toolBold" title="粗体 (Ctrl+B)"><strong>B</strong></button>
+          <button type="button" class="tool-btn" data-action="italic" data-i18n-title="toolItalic" title="斜体 (Ctrl+I)"><em>I</em></button>
+          <button type="button" class="tool-btn" data-action="strike" data-i18n-title="toolStrike" title="删除线"><del>S</del></button>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button type="button" class="tool-btn" data-action="code" data-i18n-title="toolCode" title="行内代码">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" data-action="codeblock" data-i18n-title="toolCodeblock" title="代码块">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M9 10l-2 2 2 2M15 10l2 2-2 2"></path>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" data-action="quote" data-i18n-title="toolQuote" title="引用">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+              <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path>
+            </svg>
+          </button>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button type="button" class="tool-btn" data-action="ul" data-i18n-title="toolUl" title="无序列表">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" data-action="ol" data-i18n-title="toolOl" title="有序列表">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="10" y1="6" x2="21" y2="6"></line>
+              <line x1="10" y1="12" x2="21" y2="12"></line>
+              <line x1="10" y1="18" x2="21" y2="18"></line>
+              <path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" data-action="task" data-i18n-title="toolTask" title="任务列表">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="6" height="6" rx="1"></rect>
+              <path d="M4.5 8l1.2 1.2L8 6.8"></path>
+              <line x1="13" y1="8" x2="21" y2="8"></line>
+              <rect x="3" y="14" width="6" height="6" rx="1"></rect>
+              <line x1="13" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button type="button" class="tool-btn" data-action="link" data-i18n-title="toolLink" title="插入链接 (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" data-action="table" data-i18n-title="toolTable" title="插入表格">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="3" y1="15" x2="21" y2="15"></line>
+              <line x1="12" y1="3" x2="12" y2="21"></line>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" data-action="hr" data-i18n-title="toolHr" title="分割线">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="doc-actions">
+          <button type="button" id="btn-sample" class="btn btn-ghost btn-sm" data-i18n="btnSample" data-i18n-title="btnSampleTitle" title="载入示例 Markdown 文档">示例模板</button>
+          <button type="button" id="btn-clear" class="btn btn-ghost btn-sm" data-i18n="btnClear" data-i18n-title="btnClearTitle" title="清空内容">清空</button>
+          <button type="button" id="btn-copy-md" class="btn btn-secondary btn-sm" data-i18n="btnCopyMd" data-i18n-title="btnCopyMdTitle" title="复制 Markdown 原文">复制 MD</button>
+          <button type="button" id="btn-copy-html" class="btn btn-secondary btn-sm" data-i18n="btnCopyHtml" data-i18n-title="btnCopyHtmlTitle" title="复制渲染后的 HTML">复制 HTML</button>
+          <button type="button" id="btn-export-md" class="btn btn-primary btn-sm" data-i18n="btnExportMd" data-i18n-title="btnExportMdTitle" title="导出 .md 文件">导出 .md</button>
+          <button type="button" id="btn-export-html" class="btn btn-primary btn-sm" data-i18n="btnExportHtml" data-i18n-title="btnExportHtmlTitle" title="导出独立 .html 文件">导出 .html</button>
+        </div>
+      </div>
+
+      <!-- Mobile View Switcher -->
+      <div class="mobile-view-row">
+        <div class="view-switcher mobile-switcher" role="tablist" aria-label="移动端视图模式">
+          <button type="button" class="view-tab" data-view="edit" data-i18n="viewEdit" role="tab" aria-selected="false">编辑</button>
+          <button type="button" class="view-tab" data-view="preview" data-i18n="viewPreview" role="tab" aria-selected="false">预览</button>
+          <button type="button" class="view-tab active" data-view="split" data-i18n="viewSplit" role="tab" aria-selected="true">分屏</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Workspace -->
+    <section id="workspace" class="workspace view-split" aria-label="Markdown 编辑与预览区">
+      <div class="pane editor-pane">
+        <div class="pane-header">
+          <span class="pane-title" data-i18n="paneEditor">Markdown 编辑</span>
+          <span id="save-status" class="save-status" aria-live="polite">已自动保存</span>
+        </div>
+        <textarea
+          id="md-input"
+          class="md-textarea"
+          data-i18n-placeholder="editorPlaceholder"
+          placeholder="在此输入 Markdown 内容，支持标题、粗体、表格、代码块、任务列表等 GFM 语法..."
+          spellcheck="false"
+          aria-label="Markdown 源代码输入区"
+        ></textarea>
+      </div>
+
+      <div class="pane preview-pane">
+        <div class="pane-header">
+          <span class="pane-title" data-i18n="panePreview">实时预览</span>
+          <span class="pane-badge" data-i18n="paneBadge">GFM 安全渲染</span>
+        </div>
+        <div id="md-preview" class="preview-scroll markdown-body" aria-label="Markdown 渲染预览区"></div>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <section class="status-bar" aria-label="文档统计">
+      <div class="stat-items">
+        <span class="stat-item"><span data-i18n="statWordsLabel">字数：</span><strong id="stat-words">0</strong></span>
+        <span class="stat-item"><span data-i18n="statCharsLabel">字符：</span><strong id="stat-chars">0</strong></span>
+        <span class="stat-item"><span data-i18n="statLinesLabel">行数：</span><strong id="stat-lines">0</strong></span>
+        <span class="stat-item"><span data-i18n="statReadLabel">预计阅读：</span><strong id="stat-read">0 分钟</strong></span>
+      </div>
+      <div class="stat-hint" data-i18n="statHint">快捷键：Ctrl/Cmd + B 粗体 · I 斜体 · K 链接</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerNote">所有文档均在浏览器本地实时解析与自动保存，不上传任何数据。</p>
+      <a
+        class="footer-dev-link"
+        href="https://resume.wujiaxin.xyz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="devLink"
+      >开发人员</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./markdown.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
