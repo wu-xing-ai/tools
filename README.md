@@ -4,6 +4,8 @@
 
 A collection of 9 pure-frontend, zero-build, offline-capable web utilities — all featuring **Chinese / English (中文 / EN)** bilingual support, responsive desktop & mobile layouts, and static deployment on Cloudflare Pages.
 
+> **统一入口 / Toolbox Hub**: https://tools.wuxinw.dpdns.org ([`toolbox-hub/`](./toolbox-hub))
+>
 > **开发人员 / Developer**: [wujiaxin](https://resume.wujiaxin.xyz/)
 
 ---
@@ -12,6 +14,7 @@ A collection of 9 pure-frontend, zero-build, offline-capable web utilities — a
 
 | # | 工具名称 / Tool | 目录 / Folder | 在线地址 / Live HTTPS | 简介 / Description |
 | :-: | --- | --- | --- | --- |
+| 0 | 工具箱导航 / Toolbox Hub | [`toolbox-hub/`](./toolbox-hub) | https://tools.wuxinw.dpdns.org | 聚合全部 9 个工具的统一导航首页，支持实时搜索、分类筛选与中英双语联动 / Unified bilingual landing page for all 9 tools with live search & category filters |
 | 1 | 网址转二维码 / URL to QR Code | [`url-to-qr/`](./url-to-qr) | https://qr.wuxinw.dpdns.org | 离线实时生成二维码，支持尺寸、边距、颜色、容错级别、PNG/SVG 导出与剪贴板复制 / Offline QR generator with size, margin, colors, ECC, PNG/SVG export & copy |
 | 2 | JSON 格式化 / JSON Formatter | [`json-formatter/`](./json-formatter) | https://json.wuxinw.dpdns.org | JSON 美化/压缩、键排序、转义/反转义、行列报错校验、语法高亮与可折叠树视图 / Beautify, minify, sort keys, escape/unescape, validation, syntax highlight & tree view |
 | 3 | Base64 编解码 / Base64 Tool | [`base64-tool/`](./base64-tool) | https://base64.wuxinw.dpdns.org | UTF-8 文本与 URL-Safe Base64 互转，支持文件/图片与 Data URI 互相转换预览 / UTF-8 & URL-Safe text encode/decode, file/image ↔ Data URI converter & preview |
