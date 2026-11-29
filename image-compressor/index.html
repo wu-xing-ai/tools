@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="纯前端图片压缩工具，基于 HTML5 Canvas 在本地浏览器处理，不上传服务器。支持批量拖拽上传、JPG/PNG/WebP 格式转换、质量调节、等比缩放与一键下载。" />
+  <meta name="description" content="纯前端图片压缩工具，基于 HTML5 Canvas 在本地浏览器处理，不上传服务器。支持批量拖拽上传、JPG/PNG/WebP 格式转换、交互式画质滑块对比与一键生成效果分享图。" />
   <title>图片压缩 · 本地隐私批量压缩工具</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
@@ -186,44 +186,67 @@
       </div>
     </section>
 
-    <!-- Summary & Batch Actions -->
-    <section id="summary-bar" class="card summary-bar hidden" aria-label="批量压缩汇总">
-      <div class="summary-stats">
-        <div class="summary-item">
-          <span class="summary-label" data-i18n="sumCountLabel">图片数量</span>
-          <strong id="sum-count">0 张</strong>
+    <!-- Hero Savings Summary & Batch Actions -->
+    <section id="summary-bar" class="card summary-hero hidden" aria-label="批量压缩汇总">
+      <div class="summary-hero-top">
+        <div class="summary-hero-headline">
+          <div class="hero-pill-wrap">
+            <span id="sum-ratio-pill" class="hero-saved-pill saved">-0.0%</span>
+            <span id="sum-saved-bytes" class="hero-saved-bytes">0 KB</span>
+          </div>
+          <div class="summary-stats">
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="sumCountLabel">图片数量</span>
+              <strong id="sum-count">0 张</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="sumOrigLabel">原始总大小</span>
+              <strong id="sum-original">0 KB</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="sumCompLabel">压缩后总大小</span>
+              <strong id="sum-compressed">0 KB</strong>
+            </div>
+          </div>
         </div>
-        <div class="summary-item">
-          <span class="summary-label" data-i18n="sumOrigLabel">原始总大小</span>
-          <strong id="sum-original">0 KB</strong>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label" data-i18n="sumCompLabel">压缩后总大小</span>
-          <strong id="sum-compressed">0 KB</strong>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label" data-i18n="sumSavedLabel">总节省空间</span>
-          <strong id="sum-ratio" class="ratio-good">0%</strong>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-share-summary" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span data-i18n="btnShareCard">生成效果分享图</span>
+          </button>
+          <button type="button" id="btn-download-all" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="btnDownloadAll">全部下载</span>
+          </button>
+          <button type="button" id="btn-clear-all" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6M14 11v6"></path>
+            </svg>
+            <span data-i18n="btnClearAll">清空全部</span>
+          </button>
         </div>
       </div>
 
-      <div class="summary-actions">
-        <button type="button" id="btn-download-all" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span data-i18n="btnDownloadAll">全部下载</span>
-        </button>
-        <button type="button" id="btn-clear-all" class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-            <path d="M10 11v6M14 11v6"></path>
-          </svg>
-          <span data-i18n="btnClearAll">清空全部</span>
-        </button>
+      <!-- Visual Savings Progress Bar -->
+      <div class="savings-bar-block">
+        <div class="savings-bar-labels">
+          <span id="sum-bar-left" class="savings-bar-text"></span>
+          <span id="sum-bar-right" class="savings-bar-text"></span>
+        </div>
+        <div class="savings-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sum-progress-track">
+          <div id="sum-progress-fill" class="savings-fill" style="width: 100%"></div>
+        </div>
       </div>
     </section>
 
@@ -245,32 +268,93 @@
     </section>
   </main>
 
-  <!-- Comparison Modal -->
+  <!-- Interactive Before / After Split Slider Modal -->
   <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-dialog">
+    <div class="modal-backdrop" data-close-modal="compare"></div>
+    <div class="modal-dialog modal-dialog-lg">
       <div class="modal-header">
         <h3 id="modal-title" class="modal-title" data-i18n="modalTitle">画质对比预览</h3>
-        <button type="button" id="btn-close-modal" class="modal-close" aria-label="关闭预览">×</button>
+        <div class="modal-header-actions">
+          <button type="button" id="btn-compare-to-share" class="btn btn-accent btn-sm" data-i18n="btnShareCardShort">生成分享图</button>
+          <button type="button" id="btn-close-modal" class="modal-close" aria-label="Close">×</button>
+        </div>
       </div>
-      <div class="modal-body">
-        <div class="compare-pane">
-          <div class="compare-label">
+
+      <div class="modal-compare-body">
+        <div class="compare-meta-bar">
+          <div class="compare-meta-chip chip-orig">
             <span data-i18n="cmpOriginal">原图</span>
             <strong id="cmp-orig-meta"></strong>
           </div>
-          <div class="compare-img-wrap">
-            <img id="cmp-orig-img" alt="原始图片预览" />
-          </div>
-        </div>
-        <div class="compare-pane">
-          <div class="compare-label">
+          <div id="cmp-saved-badge" class="compare-meta-saved">-0%</div>
+          <div class="compare-meta-chip chip-comp">
             <span data-i18n="cmpCompressed">压缩后</span>
             <strong id="cmp-comp-meta"></strong>
           </div>
-          <div class="compare-img-wrap">
-            <img id="cmp-comp-img" alt="压缩后图片预览" />
+        </div>
+
+        <div id="split-stage" class="split-stage" style="--split-pos: 50%;">
+          <img id="cmp-comp-img" class="split-img split-img-base" alt="Compressed preview" draggable="false" />
+          <div class="split-overlay">
+            <img id="cmp-orig-img" class="split-img split-img-top" alt="Original preview" draggable="false" />
           </div>
+          <span class="split-tag split-tag-left" data-i18n="cmpOriginal">原图</span>
+          <span class="split-tag split-tag-right" data-i18n="cmpCompressed">压缩后</span>
+          <div class="split-divider" aria-hidden="true">
+            <div class="split-handle">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+          <input
+            type="range"
+            id="split-range"
+            class="split-range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Before and after split slider"
+          />
+        </div>
+        <p class="split-hint" data-i18n="splitHint">左右拖动滑块对比原图与压缩后画质细节</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Card Modal -->
+  <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-backdrop" data-close-modal="share"></div>
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <h3 id="share-modal-title" class="modal-title" data-i18n="shareModalTitle">压缩效果分享图</h3>
+        <button type="button" id="btn-close-share" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-share-body">
+        <div class="share-preview-frame">
+          <canvas id="share-canvas" class="share-canvas" width="1200" height="630"></canvas>
+        </div>
+
+        <div class="share-actions-row">
+          <button type="button" id="btn-share-download" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="btnShareDownload">下载分享图 (PNG)</span>
+          </button>
+          <button type="button" id="btn-share-copy" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span data-i18n="btnShareCopy">复制图片到剪贴板</span>
+          </button>
         </div>
       </div>
     </div>

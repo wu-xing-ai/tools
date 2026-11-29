@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="简洁现代的在线 JSON 格式化工具，支持美化缩进、压缩、键名排序、转义与反转义、行号错误校验及可折叠树形视图。" />
-  <title>JSON 格式化 · 在线解析与校验工具</title>
+  <meta name="description" content="智能 JSON 诊断、一键自动修复与在线格式化工具，支持语法错误精确定位与代码片段提示、LLM 破损 JSON 自动修复、美化缩进、压缩、键名排序、转义与可折叠树形视图。" />
+  <title>JSON 智能诊断与格式化 · 在线修复与树形视图</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -21,8 +21,8 @@
           </svg>
         </span>
         <div class="brand-text">
-          <h1 data-i18n="brandTitle">JSON 格式化</h1>
-          <span class="brand-badge" data-i18n="brandBadge">本地实时解析</span>
+          <h1 data-i18n="brandTitle">JSON 智能诊断与格式化</h1>
+          <span class="brand-badge" data-i18n="brandBadge">智能诊断 · 一键修复</span>
         </div>
       </div>
 
@@ -57,20 +57,26 @@
 
   <main class="container main-content">
     <!-- Toolbar -->
-    <section class="card toolbar-card" aria-label="格式化操作栏">
+    <section class="card toolbar-card" aria-label="格式化与修复操作栏" data-i18n-aria="toolbarAria">
       <div class="toolbar-row">
-        <div class="toolbar-group" role="group" aria-label="转换模式">
+        <div class="toolbar-group" role="group" aria-label="转换模式" data-i18n-aria="modeGroupAria">
           <button type="button" id="btn-format" class="btn btn-primary btn-sm" data-i18n="btnFormat">格式化</button>
           <button type="button" id="btn-minify" class="btn btn-secondary btn-sm" data-i18n="btnMinify">压缩</button>
           <button type="button" id="btn-escape" class="btn btn-secondary btn-sm" data-i18n="btnEscape">转义</button>
           <button type="button" id="btn-unescape" class="btn btn-secondary btn-sm" data-i18n="btnUnescape">反转义</button>
+          <button type="button" id="btn-repair" class="btn btn-repair btn-sm">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+            </svg>
+            <span data-i18n="btnRepair">一键智能修复</span>
+          </button>
         </div>
 
         <div class="toolbar-divider" aria-hidden="true"></div>
 
         <div class="toolbar-group">
           <label for="opt-indent" class="toolbar-label" data-i18n="labelIndent">缩进</label>
-          <select id="opt-indent" class="select-input" aria-label="缩进方式">
+          <select id="opt-indent" class="select-input" aria-label="缩进方式" data-i18n-aria="labelIndent">
             <option value="2" selected data-i18n="indent2">2 空格</option>
             <option value="4" data-i18n="indent4">4 空格</option>
             <option value="tab" data-i18n="indentTab">Tab</option>
@@ -87,13 +93,53 @@
         <div class="toolbar-group">
           <button type="button" id="btn-paste" class="btn btn-ghost btn-sm" data-i18n="btnPaste">粘贴</button>
           <button type="button" id="btn-sample" class="btn btn-ghost btn-sm" data-i18n="btnSample">填入示例</button>
+          <button type="button" id="btn-broken-sample" class="btn btn-warning-ghost btn-sm" data-i18n="btnBrokenSample">示例错误 JSON</button>
           <button type="button" id="btn-clear" class="btn btn-ghost btn-sm" data-i18n="btnClear">清空</button>
         </div>
       </div>
     </section>
 
+    <!-- Diagnostic & Repair Report Panel -->
+    <section id="diag-panel" class="card diag-card hidden" aria-live="polite" aria-label="JSON 智能诊断与修复报告" data-i18n-aria="diagAria">
+      <div class="diag-header">
+        <div class="diag-title-wrap">
+          <span id="diag-badge" class="diag-badge diag-badge-err" data-i18n="diagBadgeErr">语法诊断</span>
+          <h2 id="diag-title" class="diag-title">检测到 JSON 语法错误</h2>
+        </div>
+        <div class="diag-actions">
+          <button type="button" id="btn-diag-repair" class="btn btn-repair btn-xs hidden">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+            </svg>
+            <span data-i18n="btnRepairNow">立即一键修复</span>
+          </button>
+          <button type="button" id="btn-undo-repair" class="btn btn-secondary btn-xs hidden" data-i18n="btnUndoRepair">撤销修复</button>
+          <button type="button" id="btn-close-diag" class="btn btn-ghost btn-xs hidden" data-i18n="btnCloseDiag">收起</button>
+        </div>
+      </div>
+
+      <!-- Error Location + Explanation + Suggestion + Code Snippet -->
+      <div id="diag-error-box" class="diag-error-box hidden">
+        <p id="diag-explanation" class="diag-explanation"></p>
+        <p id="diag-suggestion" class="diag-suggestion"></p>
+        <pre id="diag-snippet" class="diag-snippet"></pre>
+      </div>
+
+      <!-- Structured Issues List (Detected or Repaired) -->
+      <div id="diag-issues-wrap" class="diag-issues-wrap hidden">
+        <div id="diag-issues-title" class="diag-section-label"></div>
+        <ul id="diag-issues-list" class="diag-issues-list"></ul>
+      </div>
+
+      <!-- Before / After Diff Preview (after repair) -->
+      <div id="diag-diff-wrap" class="diag-diff-wrap hidden">
+        <div id="diag-diff-title" class="diag-section-label"></div>
+        <pre id="diag-diff-preview" class="diag-diff-preview"></pre>
+      </div>
+    </section>
+
     <!-- Workspace Split -->
-    <section class="workspace-grid" aria-label="JSON 编辑与结果预览">
+    <section class="workspace-grid" aria-label="JSON 编辑与结果预览" data-i18n-aria="workspaceAria">
       <!-- Left: Input -->
       <div class="card panel-card">
         <div class="panel-header">
@@ -105,7 +151,7 @@
           id="json-input"
           class="code-textarea"
           spellcheck="false"
-          placeholder='请输入或粘贴 JSON 内容，例如 {"name": "工具箱", "active": true}...'
+          placeholder='请输入或粘贴 JSON 内容（支持破损 JSON 或 AI 生成的 Markdown 代码块，点击“一键智能修复”自动纠错）...'
           data-i18n-placeholder="inputPlaceholder"
         ></textarea>
 
@@ -118,7 +164,7 @@
       <!-- Right: Output -->
       <div class="card panel-card">
         <div class="panel-header">
-          <div class="view-tabs" role="tablist" aria-label="输出视图切换">
+          <div class="view-tabs" role="tablist" aria-label="输出视图切换" data-i18n-aria="viewTabsAria">
             <button type="button" id="tab-code" class="tab-btn active" role="tab" aria-selected="true" data-i18n="tabCode">代码视图</button>
             <button type="button" id="tab-tree" class="tab-btn" role="tab" aria-selected="false" data-i18n="tabTree">树形视图</button>
           </div>
@@ -140,7 +186,7 @@
           </div>
 
           <pre id="code-output" class="code-output hidden" tabindex="0"></pre>
-          <div id="tree-output" class="tree-output hidden" aria-label="JSON 树形结构"></div>
+          <div id="tree-output" class="tree-output hidden" aria-label="JSON 树形结构" data-i18n-aria="treeAria"></div>
         </div>
 
         <div class="status-bar status-neutral">
@@ -153,7 +199,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-note" data-i18n="footerNote">所有 JSON 解析与转换均在浏览器本地完成，不上传任何数据。</p>
+      <p class="footer-note" data-i18n="footerNote">所有 JSON 解析、智能诊断与自动修复均在浏览器本地完成，不上传任何数据。</p>
       <a
         class="footer-dev-link"
         href="https://resume.wujiaxin.xyz/"
@@ -166,6 +212,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="./repair.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

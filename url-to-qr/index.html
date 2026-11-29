@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="简洁现代的网址转二维码在线工具，支持实时生成、自定义尺寸配色与容错等级、导出 PNG/SVG 及一键复制图片。" />
-  <title>网址转二维码 · 在线生成工具</title>
+  <meta name="description" content="美化二维码生成器：支持渐变配色、自定义码点形状与定位眼样式、居中 Logo 上传、外框圆角及 2048px 高清 PNG/SVG 导出。" />
+  <title>美化二维码生成器 · 网址转二维码工作室</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -23,8 +23,8 @@
           </svg>
         </span>
         <div class="brand-text">
-          <h1 data-i18n="brandTitle">网址转二维码</h1>
-          <span class="brand-badge" data-i18n="brandBadge">本地实时生成</span>
+          <h1 data-i18n="brandTitle">美化二维码生成器</h1>
+          <span class="brand-badge" data-i18n="brandBadge">本地实时渲染 · 高清导出</span>
         </div>
       </div>
 
@@ -58,49 +58,34 @@
   </header>
 
   <main class="container main-layout">
-    <!-- Left Column: Input & Settings -->
-    <section class="controls-column" aria-label="内容与参数设置">
-      <!-- Input Card -->
+    <!-- Left Column: Input & Style Studio -->
+    <section class="controls-column" aria-label="内容与美化设置">
+      <!-- 1. Input Card -->
       <div class="card">
         <div class="card-header">
           <label for="qr-input" class="card-title" data-i18n="inputTitle">网址或文本内容</label>
           <span id="char-count" class="char-count" aria-live="polite">0 / 2000</span>
         </div>
 
-        <div class="textarea-wrap">
-          <textarea
-            id="qr-input"
-            class="qr-textarea"
-            rows="4"
-            maxlength="2500"
-            placeholder="请输入网址（例如 https://example.com）或任意文本，输入即实时生成二维码..."
-            data-i18n-placeholder="inputPlaceholder"
-            spellcheck="false"
-          ></textarea>
-        </div>
+        <textarea
+          id="qr-input"
+          class="qr-textarea"
+          rows="3"
+          maxlength="2500"
+          placeholder="请输入网址（例如 https://example.com）或任意文本，输入即实时生成二维码..."
+          data-i18n-placeholder="inputPlaceholder"
+          spellcheck="false"
+        ></textarea>
 
         <div class="input-toolbar">
           <div class="input-actions">
             <button type="button" id="btn-paste" class="btn btn-ghost btn-sm">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
               <span data-i18n="btnPaste">粘贴</span>
             </button>
             <button type="button" id="btn-sample" class="btn btn-ghost btn-sm">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-              </svg>
               <span data-i18n="btnSample">填入示例</span>
             </button>
             <button type="button" id="btn-clear" class="btn btn-ghost btn-sm" disabled>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                <path d="M10 11v6M14 11v6"></path>
-              </svg>
               <span data-i18n="btnClear">清空</span>
             </button>
           </div>
@@ -113,35 +98,220 @@
         </div>
       </div>
 
-      <!-- Options Card -->
+      <!-- 2. Theme Presets & Colors Card -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title" data-i18n="optionsTitle">外观与编码参数</h2>
+          <h2 class="card-title" data-i18n="styleThemesTitle">主题预设与配色</h2>
           <button type="button" id="btn-reset-options" class="btn-link" data-i18n="btnReset">重置默认</button>
+        </div>
+
+        <div class="theme-grid" role="group" aria-label="主题预设">
+          <button type="button" class="theme-chip active" data-theme="classic">
+            <span class="theme-dot" style="background: #0f172a"></span>
+            <span data-i18n="themeClassic">经典墨黑</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme="ocean">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #2563eb, #06b6d4)"></span>
+            <span data-i18n="themeOcean">深海渐变</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme="sunset">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #f97316, #db2777)"></span>
+            <span data-i18n="themeSunset">落日余晖</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme="emerald">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #059669, #0d9488)"></span>
+            <span data-i18n="themeEmerald">翡翠森系</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme="royal">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #6d28d9, #2563eb)"></span>
+            <span data-i18n="themeRoyal">极光紫蓝</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme="neon">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #38bdf8, #a855f7); border-color: #0f172a"></span>
+            <span data-i18n="themeNeon">暗夜霓虹</span>
+          </button>
+        </div>
+
+        <div class="options-grid mt-16">
+          <!-- Fill Mode -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" data-i18n="labelFillMode">前景填充模式</span>
+              <div class="mini-segmented" role="radiogroup" aria-label="前景填充模式">
+                <button type="button" class="mini-seg-btn active" data-fill="solid" role="radio" aria-checked="true" data-i18n="fillSolid">纯色</button>
+                <button type="button" class="mini-seg-btn" data-fill="gradient" role="radio" aria-checked="false" data-i18n="fillGradient">线性渐变</button>
+              </div>
+            </div>
+
+            <div class="color-inputs-row">
+              <div class="color-field">
+                <label for="opt-fg" class="sub-label" id="label-fg-text" data-i18n="labelFg">前景色</label>
+                <div class="color-picker-wrap">
+                  <input type="color" id="opt-fg" class="color-native" value="#0f172a" aria-label="Foreground color" />
+                  <input type="text" id="opt-fg-hex" class="color-hex" value="#0F172A" maxlength="7" aria-label="Foreground hex" />
+                </div>
+              </div>
+
+              <div class="color-field hidden" id="fg2-field">
+                <label for="opt-fg2" class="sub-label" data-i18n="labelFg2">渐变终点色</label>
+                <div class="color-picker-wrap">
+                  <input type="color" id="opt-fg2" class="color-native" value="#06b6d4" aria-label="Gradient end color" />
+                  <input type="text" id="opt-fg2-hex" class="color-hex" value="#06B6D4" maxlength="7" aria-label="Gradient end hex" />
+                </div>
+              </div>
+
+              <div class="color-field">
+                <label for="opt-bg" class="sub-label" data-i18n="labelBg">背景色</label>
+                <div class="color-picker-wrap">
+                  <input type="color" id="opt-bg" class="color-native" value="#ffffff" aria-label="Background color" />
+                  <input type="text" id="opt-bg-hex" class="color-hex" value="#FFFFFF" maxlength="7" aria-label="Background hex" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Gradient Angle -->
+            <div id="gradient-angle-wrap" class="sub-slider-row hidden">
+              <div class="control-label-row">
+                <label for="opt-grad-angle" class="sub-label" data-i18n="labelGradAngle">渐变角度</label>
+                <span id="val-grad-angle" class="control-value">135°</span>
+              </div>
+              <input type="range" id="opt-grad-angle" class="range-input" min="0" max="360" step="15" value="135" />
+            </div>
+
+            <div id="contrast-warning" class="contrast-warning hidden" role="alert">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span data-i18n="contrastWarn">前景色与背景色对比度较低，可能影响部分扫码设备识别。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Dot Pattern & Finder Eye Styles -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="patternCardTitle">码点形状与定位眼样式</h2>
+        </div>
+
+        <div class="options-grid">
+          <div class="control-group">
+            <span class="control-label" data-i18n="labelDotStyle">码点形状</span>
+            <div class="segmented-control" role="radiogroup" aria-label="码点形状">
+              <button type="button" class="seg-btn active" data-dot="square" role="radio" aria-checked="true" data-i18n="dotSquare">方形</button>
+              <button type="button" class="seg-btn" data-dot="rounded" role="radio" aria-checked="false" data-i18n="dotRounded">圆角</button>
+              <button type="button" class="seg-btn" data-dot="dots" role="radio" aria-checked="false" data-i18n="dotDots">圆点</button>
+              <button type="button" class="seg-btn" data-dot="diamond" role="radio" aria-checked="false" data-i18n="dotDiamond">菱形</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" data-i18n="labelEyeStyle">定位眼样式</span>
+              <label class="inline-check" for="opt-custom-eye">
+                <input type="checkbox" id="opt-custom-eye" />
+                <span data-i18n="labelCustomEye">独立眼色</span>
+              </label>
+            </div>
+            <div class="segmented-control cols-3" role="radiogroup" aria-label="定位眼样式">
+              <button type="button" class="seg-btn active" data-eye="square" role="radio" aria-checked="true" data-i18n="eyeSquare">方形</button>
+              <button type="button" class="seg-btn" data-eye="rounded" role="radio" aria-checked="false" data-i18n="eyeRounded">圆角</button>
+              <button type="button" class="seg-btn" data-eye="circle" role="radio" aria-checked="false" data-i18n="eyeCircle">圆形</button>
+            </div>
+
+            <div id="eye-color-wrap" class="color-picker-wrap compact-picker hidden">
+              <input type="color" id="opt-eye-color" class="color-native" value="#1d4ed8" aria-label="Eye color" />
+              <input type="text" id="opt-eye-hex" class="color-hex" value="#1D4ED8" maxlength="7" aria-label="Eye hex" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Center Logo Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="logoCardTitle">居中 Logo 徽标</h2>
+          <button type="button" id="btn-clear-logo" class="btn-link hidden" data-i18n="btnClearLogo">移除 Logo</button>
+        </div>
+
+        <div class="options-grid">
+          <div class="logo-toolbar">
+            <input type="file" id="logo-file-input" class="hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+            <button type="button" id="btn-upload-logo" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span data-i18n="btnUploadLogo">上传 PNG / JPG / SVG</span>
+            </button>
+
+            <div class="builtin-logos" role="group" aria-label="内置图标">
+              <button type="button" class="logo-icon-btn active" data-logo-preset="none" title="无 Logo" data-i18n-title="logoNone">✕</button>
+              <button type="button" class="logo-icon-btn" data-logo-preset="link" title="链接图标" data-i18n-title="logoLink">🔗</button>
+              <button type="button" class="logo-icon-btn" data-logo-preset="star" title="星标图标" data-i18n-title="logoStar">★</button>
+              <button type="button" class="logo-icon-btn" data-logo-preset="bolt" title="闪电图标" data-i18n-title="logoBolt">⚡</button>
+              <button type="button" class="logo-icon-btn" data-logo-preset="code" title="代码图标" data-i18n-title="logoCode">&lt;/&gt;</button>
+            </div>
+          </div>
+
+          <div id="logo-settings" class="logo-settings hidden">
+            <div class="logo-ecc-tip" data-i18n="logoEccTip">已自动启用高容错等级 H (30%) 并清理 Logo 区域码点，确保高扫码成功率。</div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="opt-logo-size" class="sub-label" data-i18n="labelLogoSize">Logo 尺寸占比</label>
+                <span id="val-logo-size" class="control-value">22%</span>
+              </div>
+              <input type="range" id="opt-logo-size" class="range-input" min="15" max="30" step="1" value="22" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="opt-logo-radius" class="sub-label" data-i18n="labelLogoRadius">Logo 圆角</label>
+                <span id="val-logo-radius" class="control-value">20%</span>
+              </div>
+              <input type="range" id="opt-logo-radius" class="range-input" min="0" max="50" step="5" value="20" />
+            </div>
+
+            <label class="inline-check" for="opt-logo-frame">
+              <input type="checkbox" id="opt-logo-frame" checked />
+              <span data-i18n="labelLogoFrame">为 Logo 添加白色留白边框</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Size, Margin, Corner Radius & ECC Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="exportCardTitle">画布圆角、尺寸与容错</h2>
         </div>
 
         <div class="options-grid">
           <!-- Size -->
           <div class="control-group">
             <div class="control-label-row">
-              <label for="opt-size" class="control-label" data-i18n="labelSize">导出尺寸</label>
-              <span id="val-size" class="control-value">512 px</span>
+              <label for="opt-size" class="control-label" data-i18n="labelSize">导出分辨率</label>
+              <span id="val-size" class="control-value">1024 px</span>
             </div>
-            <input
-              type="range"
-              id="opt-size"
-              class="range-input"
-              min="128"
-              max="1024"
-              step="32"
-              value="512"
-            />
-            <div class="preset-pills" role="group" aria-label="快捷尺寸">
-              <button type="button" class="pill-btn" data-size="256">256px</button>
-              <button type="button" class="pill-btn" data-size="384">384px</button>
-              <button type="button" class="pill-btn active" data-size="512">512px</button>
-              <button type="button" class="pill-btn" data-size="1024">1024px</button>
+            <input type="range" id="opt-size" class="range-input" min="256" max="2048" step="128" value="1024" />
+            <div class="preset-pills cols-3" role="group" aria-label="快捷尺寸">
+              <button type="button" class="pill-btn" data-size="512">512px</button>
+              <button type="button" class="pill-btn active" data-size="1024">1024px</button>
+              <button type="button" class="pill-btn" data-size="2048">2048px HD</button>
             </div>
+          </div>
+
+          <!-- Outer Corner Radius -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="opt-outer-radius" class="control-label" data-i18n="labelOuterRadius">外框圆角</label>
+              <span id="val-outer-radius" class="control-value">4%</span>
+            </div>
+            <input type="range" id="opt-outer-radius" class="range-input" min="0" max="16" step="1" value="4" />
           </div>
 
           <!-- Margin -->
@@ -150,15 +320,7 @@
               <label for="opt-margin" class="control-label" data-i18n="labelMargin">四周留白（边距）</label>
               <span id="val-margin" class="control-value">2 模块</span>
             </div>
-            <input
-              type="range"
-              id="opt-margin"
-              class="range-input"
-              min="0"
-              max="10"
-              step="1"
-              value="2"
-            />
+            <input type="range" id="opt-margin" class="range-input" min="0" max="8" step="1" value="2" />
           </div>
 
           <!-- Error Correction Level -->
@@ -168,99 +330,29 @@
               <span id="val-ecl" class="control-value">M · 15%</span>
             </div>
             <div class="segmented-control" role="radiogroup" aria-label="容错等级">
-              <button type="button" class="seg-btn" data-ecl="L" role="radio" aria-checked="false">
-                <strong>L</strong>
-                <span>7%</span>
-              </button>
-              <button type="button" class="seg-btn active" data-ecl="M" role="radio" aria-checked="true">
-                <strong>M</strong>
-                <span>15%</span>
-              </button>
-              <button type="button" class="seg-btn" data-ecl="Q" role="radio" aria-checked="false">
-                <strong>Q</strong>
-                <span>25%</span>
-              </button>
-              <button type="button" class="seg-btn" data-ecl="H" role="radio" aria-checked="false">
-                <strong>H</strong>
-                <span>30%</span>
-              </button>
+              <button type="button" class="seg-btn" data-ecl="L" role="radio" aria-checked="false"><strong>L</strong><span>7%</span></button>
+              <button type="button" class="seg-btn active" data-ecl="M" role="radio" aria-checked="true"><strong>M</strong><span>15%</span></button>
+              <button type="button" class="seg-btn" data-ecl="Q" role="radio" aria-checked="false"><strong>Q</strong><span>25%</span></button>
+              <button type="button" class="seg-btn" data-ecl="H" role="radio" aria-checked="false"><strong>H</strong><span>30%</span></button>
             </div>
-            <p class="field-desc" data-i18n="eclDesc">容错等级越高，二维码受损后仍可被扫描的能力越强，但点阵也会更密集。</p>
-          </div>
-
-          <!-- Colors -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <span class="control-label" data-i18n="labelColors">配色方案</span>
-              <div class="color-swatches" role="group" aria-label="快捷配色">
-                <button type="button" class="swatch-btn" data-fg="#0f172a" data-bg="#ffffff" title="经典墨黑" data-i18n-title="swatchInk" aria-label="经典墨黑">
-                  <span style="background: #0f172a"></span>
-                </button>
-                <button type="button" class="swatch-btn" data-fg="#1d4ed8" data-bg="#ffffff" title="深海蓝" data-i18n-title="swatchBlue" aria-label="深海蓝">
-                  <span style="background: #1d4ed8"></span>
-                </button>
-                <button type="button" class="swatch-btn" data-fg="#047857" data-bg="#ffffff" title="翡翠绿" data-i18n-title="swatchGreen" aria-label="翡翠绿">
-                  <span style="background: #047857"></span>
-                </button>
-                <button type="button" class="swatch-btn" data-fg="#6d28d9" data-bg="#ffffff" title="优雅紫" data-i18n-title="swatchPurple" aria-label="优雅紫">
-                  <span style="background: #6d28d9"></span>
-                </button>
-                <button type="button" class="swatch-btn" data-fg="#9a3412" data-bg="#fffbeb" title="暖纸棕" data-i18n-title="swatchSepia" aria-label="暖纸棕">
-                  <span style="background: #9a3412"></span>
-                </button>
-              </div>
-            </div>
-
-            <div class="color-inputs-row">
-              <div class="color-field">
-                <label for="opt-fg" class="sub-label" data-i18n="labelFg">前景色（码点）</label>
-                <div class="color-picker-wrap">
-                  <input type="color" id="opt-fg" class="color-native" value="#0f172a" aria-label="选择前景色" />
-                  <input type="text" id="opt-fg-hex" class="color-hex" value="#0F172A" maxlength="7" aria-label="前景色十六进制值" />
-                </div>
-              </div>
-              <div class="color-field">
-                <label for="opt-bg" class="sub-label" data-i18n="labelBg">背景色</label>
-                <div class="color-picker-wrap">
-                  <input type="color" id="opt-bg" class="color-native" value="#ffffff" aria-label="选择背景色" />
-                  <input type="text" id="opt-bg-hex" class="color-hex" value="#FFFFFF" maxlength="7" aria-label="背景色十六进制值" />
-                </div>
-              </div>
-            </div>
-
-            <div id="contrast-warning" class="contrast-warning hidden" role="alert">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-              <span data-i18n="contrastWarn">前景色与背景色对比度较低（或前景色偏浅），可能影响部分扫码设备识别。</span>
-            </div>
+            <p class="field-desc" data-i18n="eclDesc">容错等级越高，二维码受损或叠加 Logo 后仍可被扫描的能力越强。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Right Column: Live Preview & Export -->
+    <!-- Right Column: Live Preview & HD Export -->
     <aside class="preview-column" aria-label="二维码预览与导出">
       <div class="card preview-card">
         <div class="card-header">
           <h2 class="card-title" data-i18n="previewTitle">实时预览</h2>
-          <span id="preview-meta" class="preview-meta">512×512 · 容错 M</span>
+          <span id="preview-meta" class="preview-meta">1024×1024 · 容错 M</span>
         </div>
 
         <div class="preview-stage">
-          <div id="empty-state" class="empty-state">
-            <div class="empty-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <path d="M14 14h2v2h-2zM18 14h3v3h-3zM14 19h3v2h-3zM19 19h2v2h-2z"></path>
-              </svg>
-            </div>
+          <div id="empty-state" class="empty-state hidden">
             <p class="empty-title" data-i18n="emptyTitle">等待输入内容</p>
-            <p class="empty-desc" data-i18n="emptyDesc">在左侧输入网址或任意文本，此处将自动呈现高清二维码。</p>
+            <p class="empty-desc" data-i18n="emptyDesc">在左侧输入网址或任意文本，此处将自动呈现美化二维码。</p>
           </div>
 
           <div id="error-state" class="error-state hidden" role="alert">
@@ -268,7 +360,7 @@
             <p id="error-desc" class="error-desc">内容超出当前容错等级的最大编码容量。</p>
           </div>
 
-          <canvas id="qr-canvas" class="qr-canvas hidden" aria-label="生成的二维码图像"></canvas>
+          <canvas id="qr-canvas" class="qr-canvas" aria-label="生成的二维码图像"></canvas>
         </div>
 
         <div class="export-actions">
@@ -278,7 +370,7 @@
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span data-i18n="btnPng">下载 PNG</span>
+            <span data-i18n="btnPng">下载高清 PNG</span>
           </button>
 
           <div class="export-secondary-row">

@@ -638,6 +638,237 @@ body {
   color: var(--text);
 }
 
+.btn-repair {
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.24);
+}
+
+.btn-repair:hover:not(:disabled) {
+  background: linear-gradient(135deg, #047857, #0f766e);
+}
+
+.btn-warning-ghost {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.btn-warning-ghost:hover:not(:disabled) {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Diagnostic & Repair Report Panel */
+.diag-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 4px solid var(--danger);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.diag-card.is-repaired {
+  border-left-color: var(--success);
+}
+
+.diag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diag-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.diag-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.diag-badge-err {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.diag-badge-ok {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.diag-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.diag-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diag-error-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.diag-explanation {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.diag-suggestion {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.diag-snippet {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.snip-line {
+  display: block;
+  white-space: pre;
+}
+
+.snip-line.is-err {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+}
+
+.snip-ln {
+  display: inline-block;
+  min-width: 34px;
+  padding-right: 10px;
+  color: #64748b;
+  user-select: none;
+  text-align: right;
+}
+
+.snip-caret {
+  display: block;
+  color: #f87171;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.diag-issues-wrap,
+.diag-diff-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.diag-section-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.diag-issues-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.diag-issue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.diag-issue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.diag-issue-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.diag-issue-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.diag-issue-tip {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.diag-diff-preview {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-width: 100%;
+  max-height: 180px;
+}
+
+.diff-del {
+  display: block;
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 0 4px;
+}
+
+.diff-add {
+  display: block;
+  color: #047857;
+  background: #ecfdf5;
+  padding: 0 4px;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -732,6 +963,39 @@ body {
 
   .brand-badge {
     display: none;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text h1 {
+    font-size: 0.94rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dev-link {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .dev-link .external-icon {
+    display: none;
+  }
+
+  .diag-issues-list {
+    grid-template-columns: 1fr;
   }
 
   .footer-inner {
